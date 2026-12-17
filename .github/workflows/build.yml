@@ -1,0 +1,24 @@
+name: Build TBForce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build kext
+        run: bash build.sh
+      - name: Stage artifact
+        run: |
+          mkdir -p build/artifact
+          cp -R build/TBForce.kext build/artifact/
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TBForce-kext
+          path: build/artifact
+          if-no-files-found: error

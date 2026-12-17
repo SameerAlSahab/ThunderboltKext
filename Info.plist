@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>TBForce</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.sameer.TBForce</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>TBForce</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>MacOSX</string>
+	</array>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>TBForcePower</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.sameer.TBForce</string>
+			<key>IOClass</key>
+			<string>TBForcePower</string>
+			<key>IOProviderClass</key>
+			<string>IOACPIPlatformDevice</string>
+			<key>IONameMatch</key>
+			<string>PNP0C14</string>
+			<key>IOMatchCategory</key>
+			<string>TBForcePower</string>
+		</dict>
+		<key>TBForceTag</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.sameer.TBForce</string>
+			<key>IOClass</key>
+			<string>TBForceTag</string>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+			<key>IOPCIMatch</key>
+			<string>0x15d98086 0x15d28086 0x15bf8086 0x15758086 0x15778086 0x15e88086 0x15eb8086</string>
+			<key>IOProbeScore</key>
+			<integer>50000</integer>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.iokit</key>
+		<string>16.0.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>16.0.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>16.0.0</string>
+		<key>com.apple.iokit.IOPCIFamily</key>
+		<string>2.9</string>
+		<key>com.apple.iokit.IOACPIFamily</key>
+		<string>1.4</string>
+	</dict>
+</dict>
+</plist>
