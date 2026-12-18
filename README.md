@@ -12,11 +12,24 @@ BundlePath `TBForce.kext`, ExecutablePath `Contents/MacOS/TBForce`, PlistPath `C
 Disable it with boot-arg `-tbforceoff`.
 
 ## Check (nothing plugged in)
-    ioreg -rc TBForcePower | grep TBForce
-    sudo dmesg | grep TBForce
+    ioreg -rc TBForcePower -l | grep -E "TBForce|TBF-"
+    sudo log show --last boot --predicate 'eventMessage CONTAINS "TBForce"' --style compact --info
+    ioreg -l | grep -E '"device-id" = <(d915|da15)'
 
-- `TBForceResult` = 0: the firmware accepted force power.
-- No TBForcePower at all: your firmware has no Intel WMI force-power method (or the kext did not load).
+The WMI call runs on a worker thread after boot, so read `TBForceStatus` rather than just `TBForceResult`.
+
+| Property | Meaning |
+|---|---|
+| `TBForceResult` = 0 | WMI call returned success. This does NOT prove the GPIO was driven. |
+| `TBF-FPAT/FPEN/FPGN/FPLV` | Firmware force-power GPIO config. The DSDT only toggles the pin when `FPAT` = 1. |
+| `TBF-TBSE`, `TBForceHostPort` | Root port the firmware says hosts Thunderbolt (e.g. RP05). |
+| `TBForceHostBuses` / `...After` | Bus window of that port before and after rescan. Secondary and subordinate must grow. |
+| `TBForceLinkUp` | PCIe link on the host port came up after power on. |
+| `TBForceNHIFound` | An NHI device id was enumerated after the rescan. |
+
+If `TBForceResult` = 0 but `TBF-FPAT` != 1, this firmware ignores the WMI force-power call.
+If `TBForceLinkUp` is false, the controller was not powered (GPIO or BIOS issue), not a macOS problem.
+If link is up but no NHI, the host port bus range is too small: add `pci-aspm-default`/hotplug SSDT for that port.
 
 ## BIOS
 Thunderbolt security: none / no security. The HP Z2 guide linked in the request uses this.
